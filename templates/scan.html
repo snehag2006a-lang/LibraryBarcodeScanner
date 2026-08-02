@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Scan Book</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📷 Scan Book</h1>
+
+<p>Scan using your camera or enter the barcode manually.</p>
+
+<!-- Camera Scanner -->
+ <div style="background:#e8f5e9;
+padding:12px;
+border-radius:8px;
+margin-bottom:15px;">
+
+<b>📌 Instructions</b>
+
+<ul style="text-align:left;">
+<li>Allow camera permission.</li>
+<li>Hold the barcode 10–20 cm from the camera.</li>
+<li>Keep the barcode inside the scanning box.</li>
+<li>Use good lighting for faster scanning.</li>
+<li>The scan will stop automatically after a successful read.</li>
+</ul>
+
+</div>
+<div id="reader" style="width:350px; margin:auto;"></div>
+<p id="status" style="color:green; font-weight:bold;">
+📷 Camera Ready - Waiting for Barcode...
+</p>
+
+<br>
+
+<!-- Manual Search -->
+<form action="/result" method="POST">
+
+<input
+type="text"
+id="barcode"
+name="barcode"
+placeholder="Enter or Scan Barcode"
+required
+style="width:300px;padding:10px;">
+
+<br><br>
+
+<button type="submit" id="searchBtn">
+🔍 Search Book
+</button>
+
+</form>
+
+<br>
+
+<a href="/">
+<button>🏠 Home</button>
+</a>
+
+</div>
+
+<script>
+
+let scanned = false;
+
+function onScanSuccess(decodedText){
+
+    if(scanned) return;
+
+    scanned = true;
+
+    document.getElementById("status").innerHTML =
+    "✅ Barcode Detected";
+
+    document.getElementById("barcode").value = decodedText;
+
+    document.getElementById("searchBtn").innerText =
+    "Searching...";
+
+    document.forms[0].submit();
+
+}
+
+new Html5QrcodeScanner(
+    "reader",
+    {
+        fps:10,
+        qrbox:250
+    }
+).render(onScanSuccess);
+
+</script>
+
+</body>
+
+</html>

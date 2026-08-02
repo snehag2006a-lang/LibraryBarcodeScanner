@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Book Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📚 Book Lookup Result</h1>
+
+{% if book %}
+
+<h2>✅ Book Found</h2>
+
+{% if book.cover %}
+<img src="{{ book.cover }}" width="180">
+<br><br>
+{% endif %}
+
+<p><b>Title:</b> {{ book.title }}</p>
+<p><b>Publisher:</b> {{ book.publisher }}</p>
+<p><b>Publish Date:</b> {{ book.publishDate }}</p>
+<p><b>ISBN:</b> {{ book.isbn13 }}</p>
+<p><b>Pages:</b> {{ book.pages }}</p>
+<p><b>Edition:</b> {{ book.edition }}</p>
+<p><b>Source:</b> {{ book.source }}</p>
+
+{% else %}
+
+<h2>❌ Book Not Found</h2>
+
+<p><b>Scanned Barcode:</b> {{ barcode }}</p>
+
+{% endif %}
+
+<br>
+
+<a href="/scan">
+<button>📷 Scan Another Book</button>
+</a>
+
+&nbsp;&nbsp;
+
+<a href="/">
+<button>🏠 Home</button>
+</a>
+
+&nbsp;&nbsp;
+
+<a href="/dashboard">
+<button>📊 Dashboard</button>
+</a>
+
+</div>
+
+</body>
+</html>
