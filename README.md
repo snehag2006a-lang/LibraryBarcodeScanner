@@ -66,28 +66,91 @@ This project was developed as part of the THI internship to demonstrate API inte
 
 ---
 
+> **Maintainers:** see [HANDOVER.md](HANDOVER.md) for known issues, setup
+> actions, how to change database access, and how to add a feature.
+
+---
+
+## Architecture
+
+The application follows a **three-layer architecture**. Each layer only talks
+to the one directly beneath it, and plain domain models are passed between
+them.
+
+| Layer | Package | Responsibility |
+|---|---|---|
+| Presentation | `library_scanner/controllers/` | Flask blueprints — parse requests, render templates / JSON. No SQL, no HTTP clients, no business rules. |
+| Business | `library_scanner/services/` | Use cases (book lookup, dashboard statistics) and the gateway to the external ISBN API. Framework-agnostic. |
+| Data Access | `library_scanner/repositories/` | The only place that knows SQL and how to reach MySQL. |
+| Domain models | `library_scanner/models/` | `Book`, `LibraryStats` — passed across layer boundaries. |
+
+`library_scanner/container.py` is the composition root: it builds every
+component once and hands it to the controllers, so any implementation can be
+replaced (or stubbed in a test) without touching the layers above.
+
+`library_scanner/__init__.py` exposes `create_app()`, an application factory,
+so tests can create isolated instances with different configuration.
+
+---
+
 ## Project Structure
 
 ```text
 LibraryBarcodeScanner/
 │
-├── static/
+├── static/                          # frontend assets (unchanged)
 │   ├── style.css
-│   └── ...
+│   └── script.js
 │
-├── templates/
+├── templates/                       # Jinja templates (unchanged)
 │   ├── index.html
 │   ├── scan.html
 │   ├── result.html
 │   └── dashboard.html
 │
-├── app.py
-├── database.py
-├── config.py
+├── library_scanner/
+│   ├── __init__.py                  # create_app() application factory
+│   ├── container.py                 # composition root / dependency wiring
+│   │
+│   ├── controllers/                 # ── Presentation layer ──
+│   │   ├── web_controller.py        #    /, /scan, /result, /dashboard
+│   │   └── api_controller.py        #    /api/isbn/<isbn>
+│   │
+│   ├── services/                    # ── Business layer ──
+│   │   ├── book_service.py          #    ISBN lookup use cases
+│   │   ├── dashboard_service.py     #    statistics use case
+│   │   └── isbn_api_client.py       #    external API gateway
+│   │
+│   ├── repositories/                # ── Data access layer ──
+│   │   ├── database.py              #    lazy MySQL connection manager
+│   │   └── book_repository.py       #    queries against `books`
+│   │
+│   └── models/                      # ── Domain models ──
+│       ├── book.py
+│       └── library_stats.py
+│
+├── app.py                           # entry point
+├── config.py                        # configuration (env-var overridable)
+├── database.py                      # deprecated shim → repositories.Database
 ├── requirements.txt
 ├── README.md
 └── .gitignore
 ```
+
+---
+
+## Configuration
+
+Defaults match the original local setup; every value can be overridden with an
+environment variable so credentials need not be committed.
+
+| Variable | Default |
+|---|---|
+| `DB_HOST` / `DB_USER` / `DB_PASSWORD` / `DB_NAME` | `localhost` / `root` / *(local password)* / `library_db` |
+| `ISBN_API_BASE_URL` | `http://localhost:5000` |
+| `ISBN_API_TIMEOUT` | `5` |
+| `ISBN_API_PROXY_TIMEOUT` | `3` |
+| `FLASK_HOST` / `FLASK_PORT` / `FLASK_DEBUG` | `127.0.0.1` / `5001` / `1` |
 
 ---
 
