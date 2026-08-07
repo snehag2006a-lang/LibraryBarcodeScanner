@@ -2,23 +2,24 @@
 
 ## Project Overview
 
-The Library Barcode Scanner is a web-based application developed using Flask that enables users to search and retrieve book information by scanning or entering an ISBN barcode. The application integrates with the THI-87 ISBN Lookup API to fetch real-time book metadata from Open Library.
+The Library Barcode Scanner is a web-based application developed using Flask that enables users to search and retrieve book information by scanning or manually entering an ISBN barcode. The application integrates with the THI-87 ISBN Lookup API to fetch real-time book metadata from Open Library.
 
-This project was developed as part of the THI internship to demonstrate API integration, barcode-based book lookup, and web application development using Python and Flask.
+This project was developed as part of the THI internship to demonstrate API integration, barcode-based book lookup, environment-based configuration, and a maintainable software architecture using the Controller → Service → Repository design pattern.
 
 ---
 
-## Objectives
+# Objectives
 
 - Develop a simple and efficient library barcode scanning system.
 - Integrate with the THI-87 ISBN Lookup API.
 - Display real-time book information from an external API.
 - Provide an easy-to-use interface for librarians and users.
 - Demonstrate REST API integration using Flask.
+- Follow a clean and maintainable project architecture.
 
 ---
 
-## Features
+# Features
 
 - 📷 Barcode scanning support
 - ⌨️ Manual ISBN entry
@@ -32,58 +33,73 @@ This project was developed as part of the THI internship to demonstrate API inte
 - 🌐 Shows data source (Open Library)
 - ❌ Displays "Book Not Found" for invalid ISBNs
 - 📊 Dashboard showing library statistics
+- ⚙️ Environment-based configuration using `.env`
+- 🏗 Controller → Service → Repository architecture
 
 ---
 
-## Technology Stack
+# Technology Stack
 
-### Frontend
+## Frontend
+
 - HTML5
 - CSS3
 - JavaScript
 
-### Backend
+## Backend
+
 - Python
 - Flask
 
-### Database
+## Database
+
 - MySQL
 
-### API Integration
+## API Integration
+
 - THI-87 ISBN Lookup API
 - Open Library API
 
-### Libraries Used
+## Libraries Used
+
 - Flask
 - Requests
 - mysql-connector-python
+- python-dotenv
 
-### Development Tools
+## Development Tools
+
 - Visual Studio Code
 - Git
 - GitHub
-- Node.js (for THI-87 backend)
+- Node.js (THI-87 Backend)
 
 ---
 
-## Project Structure
+# Project Structure
 
 ```text
 LibraryBarcodeScanner/
 │
+├── controllers/
+│   └── book_controller.py
+│
+├── services/
+│   └── book_service.py
+│
+├── repositories/
+│   └── book_repository.py
+│
+├── configs/
+│   ├── __init__.py
+│   └── db.py
+│
 ├── static/
-│   ├── style.css
-│   └── ...
 │
 ├── templates/
-│   ├── index.html
-│   ├── scan.html
-│   ├── result.html
-│   └── dashboard.html
 │
 ├── app.py
-├── database.py
-├── config.py
+├── .env.example
 ├── requirements.txt
 ├── README.md
 └── .gitignore
@@ -91,19 +107,43 @@ LibraryBarcodeScanner/
 
 ---
 
-## How It Works
+# Architecture
+
+```
+User Request
+      │
+      ▼
+ Flask Route
+      │
+      ▼
+ Controller
+      │
+      ▼
+  Service
+      │
+      ▼
+ Repository
+      │
+      ▼
+ MySQL Database
+```
+
+---
+
+# How It Works
 
 1. User opens the application.
 2. User scans or manually enters an ISBN barcode.
 3. Flask receives the ISBN.
-4. The application sends a request to the THI-87 ISBN Lookup API.
-5. The API retrieves book details from Open Library.
-6. Flask displays the returned information on the result page.
-7. If the ISBN is invalid or unavailable, the application displays "Book Not Found."
+4. The Service layer processes the request.
+5. The application sends a request to the THI-87 ISBN Lookup API.
+6. The API retrieves book details from Open Library.
+7. The application displays the returned information.
+8. If the ISBN is invalid or unavailable, the application displays **"Book Not Found."**
 
 ---
 
-## API Endpoint Used
+# API Endpoint Used
 
 ```
 GET /api/isbn/{isbn}
@@ -117,7 +157,7 @@ GET /api/isbn/9780134685991
 
 ---
 
-## Sample Response
+# Sample Response
 
 ```json
 {
@@ -134,58 +174,79 @@ GET /api/isbn/9780134685991
 
 ---
 
-## Installation
+# Installation
 
-### Clone Repository
+## Clone Repository
 
 ```bash
 git clone <repository-url>
 ```
 
-### Install Python Packages
+## Install Dependencies
 
 ```bash
-pip install flask
-pip install requests
-pip install mysql-connector-python
+pip install -r requirements.txt
 ```
 
-### Run the Application
+---
+
+# Environment Variables
+
+Create a `.env` file in the project root.
+
+Example:
+
+```env
+APP_DB_HOST=localhost
+APP_DB_NAME=library_db
+APP_DB_ADMIN=your_username
+APP_DB_PASSWORD=your_password
+APP_API_URL=http://localhost:5000
+```
+
+> **Note:** Do not commit the `.env` file to GitHub. Use the provided `.env.example` as a template.
+
+---
+
+# Running the Application
+
+Start the Flask application:
 
 ```bash
 python app.py
 ```
 
-Open the application in your browser:
-
-```
-http://127.0.0.1:5001
-```
+Ensure the THI-87 backend API is running before using the barcode scanner feature.
 
 ---
 
-## Future Enhancements
+# Future Enhancements
 
 - QR Code support
-- Barcode scanner using webcam
+- Webcam barcode scanning
 - Book issue and return management
 - User authentication
 - Borrowing history
 - Search history
 - Export reports
-- Admin dashboard improvements
+- Enhanced Admin Dashboard
+- Unit testing
+- Logging support
 
 ---
 
-## Learning Outcomes
+# Learning Outcomes
 
 Through this project, I gained practical experience in:
 
 - Flask web development
 - REST API integration
-- HTTP GET requests
+- HTTP requests
 - JSON data handling
 - MySQL database connectivity
+- Environment variable configuration
+- Controller → Service → Repository architecture
+- Software modularization
 - HTML, CSS, and JavaScript
 - Git and GitHub version control
 - Debugging and troubleshooting
@@ -193,6 +254,6 @@ Through this project, I gained practical experience in:
 
 ---
 
-## Author
+# Author
 
-**Sneha**
+Sneha
