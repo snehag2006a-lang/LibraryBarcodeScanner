@@ -1,25 +1,24 @@
+from controllers.book_controller import dashboard_controller
+from services.book_service import dashboard_service
 from flask import Flask, render_template, request
 import mysql.connector
 import requests
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = Flask(__name__)
 
 # MySQL Connection (used for Dashboard)
-db = mysql.connector.connect(
-    host="localhost",
-    user="root",
-    password="gadde_sneha@",
-    database="library_db"
-)
-
-cursor = db.cursor(dictionary=True)
+from configs.db import cursor
 
 
 # ==========================
 # THI-87 API Function
 # ==========================
 def get_book_from_api(isbn):
-    API_BASE_URL = "http://localhost:5000"
+    API_BASE_URL = os.getenv("APP_API_URL")
 
     try:
         response = requests.get(
@@ -83,23 +82,7 @@ def result():
 # ==========================
 @app.route("/dashboard")
 def dashboard():
-
-    cursor.execute("SELECT COUNT(*) AS total FROM books")
-    total = cursor.fetchone()["total"]
-
-    cursor.execute("SELECT COUNT(*) AS available FROM books WHERE available=1")
-    available = cursor.fetchone()["available"]
-
-    cursor.execute("SELECT COUNT(*) AS issued FROM books WHERE available=0")
-    issued = cursor.fetchone()["issued"]
-
-    return render_template(
-        "dashboard.html",
-        total=total,
-        available=available,
-        issued=issued
-    )
-
+    return dashboard_controller()
 
 # ==========================
 # Run Flask
