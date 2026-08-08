@@ -1,5 +1,5 @@
 from flask import render_template
-from services.book_service import dashboard_service
+from library_scanner.services.book_service import dashboard_service
 
 def dashboard_controller():
     stats = dashboard_service()

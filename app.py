@@ -1,5 +1,5 @@
-from controllers.book_controller import dashboard_controller
-from services.book_service import dashboard_service
+from library_scanner.controllers.book_controller import dashboard_controller
+from library_scanner.services.book_service import dashboard_service
 from flask import Flask, render_template, request
 import mysql.connector
 import requests
