@@ -72,6 +72,7 @@ This project was developed as part of the THI internship to demonstrate API inte
 - Visual Studio Code
 - Git
 - GitHub
+- Postman
 - Node.js (THI-87 Backend)
 
 ---
@@ -81,14 +82,15 @@ This project was developed as part of the THI internship to demonstrate API inte
 ```text
 LibraryBarcodeScanner/
 │
-├── controllers/
-│   └── book_controller.py
-│
-├── services/
-│   └── book_service.py
-│
-├── repositories/
-│   └── book_repository.py
+├── library_scanner/
+│   ├── controllers/
+│   │   └── book_controller.py
+│   │
+│   ├── services/
+│   │   └── book_service.py
+│   │
+│   └── repositories/
+│       └── book_repository.py
 │
 ├── configs/
 │   ├── __init__.py
@@ -109,7 +111,7 @@ LibraryBarcodeScanner/
 
 # Architecture
 
-```
+```text
 User Request
       │
       ▼
@@ -135,23 +137,24 @@ User Request
 1. User opens the application.
 2. User scans or manually enters an ISBN barcode.
 3. Flask receives the ISBN.
-4. The Service layer processes the request.
-5. The application sends a request to the THI-87 ISBN Lookup API.
-6. The API retrieves book details from Open Library.
-7. The application displays the returned information.
-8. If the ISBN is invalid or unavailable, the application displays **"Book Not Found."**
+4. The Controller handles the request.
+5. The Service layer processes the application logic.
+6. The application sends a request to the THI-87 ISBN Lookup API.
+7. The API retrieves book details from Open Library.
+8. The application displays the returned information.
+9. If the ISBN is invalid or unavailable, the application displays **"Book Not Found."**
 
 ---
 
 # API Endpoint Used
 
-```
+```text
 GET /api/isbn/{isbn}
 ```
 
 ### Example
 
-```
+```text
 GET /api/isbn/9780134685991
 ```
 
@@ -210,13 +213,59 @@ APP_API_URL=http://localhost:5000
 
 # Running the Application
 
-Start the Flask application:
+Start the THI-87 backend first:
+
+```bash
+npm start
+```
+
+The THI-87 backend runs on:
+
+```text
+http://localhost:5000
+```
+
+Then start the Flask application:
 
 ```bash
 python app.py
 ```
 
-Ensure the THI-87 backend API is running before using the barcode scanner feature.
+The Library Barcode Scanner runs on:
+
+```text
+http://127.0.0.1:5001
+```
+
+Both applications should be running when testing the complete barcode lookup flow.
+
+---
+
+# Testing
+
+The THI-87 API can be tested using Postman.
+
+### Valid ISBN
+
+```text
+GET http://localhost:5000/api/isbn/9780134685991
+```
+
+The API should return the book details.
+
+### Invalid or unavailable ISBN
+
+The API may return:
+
+```json
+null
+```
+
+The Library Barcode Scanner will display:
+
+```text
+Book Not Found
+```
 
 ---
 
@@ -232,6 +281,7 @@ Ensure the THI-87 backend API is running before using the barcode scanner featur
 - Enhanced Admin Dashboard
 - Unit testing
 - Logging support
+- Docker containerization
 
 ---
 
@@ -249,6 +299,7 @@ Through this project, I gained practical experience in:
 - Software modularization
 - HTML, CSS, and JavaScript
 - Git and GitHub version control
+- Postman API testing
 - Debugging and troubleshooting
 - Full-stack application integration
 
