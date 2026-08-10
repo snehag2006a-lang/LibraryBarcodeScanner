@@ -8,7 +8,9 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-app = Flask(__name__)
+All wiring lives in :func:`library_scanner.create_app`; this module only
+starts the server.
+"""
 
 # MySQL Connection (used for Dashboard)
 from configs.db import cursor
@@ -88,4 +90,4 @@ def dashboard():
 # Run Flask
 # ==========================
 if __name__ == "__main__":
-    app.run(debug=True, port=5001)
+    app.run(debug=config.debug, host=config.host, port=config.port)
