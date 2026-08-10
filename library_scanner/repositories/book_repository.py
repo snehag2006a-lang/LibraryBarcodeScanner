@@ -1,29 +1,17 @@
-"""Data access for the ``books`` table.
+from configs.db import cursor
 
-This is the only place in the application that knows SQL.
-"""
+def get_dashboard_stats():
+    cursor.execute("SELECT COUNT(*) AS total FROM books")
+    total = cursor.fetchone()["total"]
 
+    cursor.execute("SELECT COUNT(*) AS available FROM books WHERE available=1")
+    available = cursor.fetchone()["available"]
 
-class BookRepository:
-    """Reads book records and aggregates from MySQL."""
+    cursor.execute("SELECT COUNT(*) AS issued FROM books WHERE available=0")
+    issued = cursor.fetchone()["issued"]
 
-    def __init__(self, database):
-        self._db = database
-
-    def _count(self, query):
-        row = self._db.fetch_one(query)
-        if not row:
-            return 0
-        return int(row.get("value") or 0)
-
-    def count_total(self):
-        """Total number of books in the catalogue."""
-        return self._count("SELECT COUNT(*) AS value FROM books")
-
-    def count_available(self):
-        """Books currently on the shelf."""
-        return self._count("SELECT COUNT(*) AS value FROM books WHERE available=1")
-
-    def count_issued(self):
-        """Books currently lent out."""
-        return self._count("SELECT COUNT(*) AS value FROM books WHERE available=0")
+    return {
+        "total": total,
+        "available": available,
+        "issued": issued
+    }
