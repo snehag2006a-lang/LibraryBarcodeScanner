@@ -39,7 +39,7 @@ def result():
 
     return render_template(
         "result.html",
-        book=book.to_dict() if book else None,
+        book=book,
         barcode=barcode,
     )
 

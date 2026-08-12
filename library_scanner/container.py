@@ -21,7 +21,10 @@ class Container:
 
         # Business layer
         self.isbn_api_client = IsbnApiClient(config.isbn_api)
-        self.book_service = BookService(self.isbn_api_client)
+        self.book_service = BookService(
+        self.isbn_api_client,
+        self.book_repository
+        )
         self.dashboard_service = DashboardService(self.book_repository)
 
     def shutdown(self):

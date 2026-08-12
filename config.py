@@ -28,16 +28,16 @@ class DatabaseConfig:
 
     host: str = "localhost"
     user: str = "root"
-    password: str = "gadde_sneha@"
+    password: str = ""
     database: str = "library_db"
 
     @classmethod
     def from_env(cls):
         return cls(
-            host=_env("DB_HOST", cls.host),
-            user=_env("DB_USER", cls.user),
-            password=_env("DB_PASSWORD", cls.password),
-            database=_env("DB_NAME", cls.database),
+            host=_env("APP_DB_HOST", cls.host),
+            user=_env("APP_DB_ADMIN", cls.user),
+            password=_env("APP_DB_PASSWORD", cls.password),
+            database=_env("APP_DB_NAME", cls.database),
         )
 
     def as_connector_kwargs(self):
@@ -62,7 +62,7 @@ class IsbnApiConfig:
     @classmethod
     def from_env(cls):
         return cls(
-            base_url=_env("ISBN_API_BASE_URL", cls.base_url).rstrip("/"),
+            base_url=_env("APP_API_URL", cls.base_url).rstrip("/"),
             lookup_timeout=_env_int("ISBN_API_TIMEOUT", cls.lookup_timeout),
             proxy_timeout=_env_int("ISBN_API_PROXY_TIMEOUT", cls.proxy_timeout),
         )
